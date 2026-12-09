@@ -57,7 +57,7 @@ tests/deep_research_bench/
    **子集**：支持 `--language {all,zh,en}` 按语言过滤、`--one-per-topic` 每个领域只保留一条（id 最小），例如：
 
    ```bash
-   # 只跑中文，每个领域各一条（22 条，覆盖全部 22 个领域）
+   # 创建 22 条中文候选任务，每个领域一条
    python tests/deep_research_bench/prepare_dataset.py \
        --dataset-name "Deep Research Bench (RACE) ZH subset" \
        --language zh --one-per-topic
@@ -66,7 +66,10 @@ tests/deep_research_bench/
    注意：子集务必用独立的 `--dataset-name`（避免覆盖完整数据集），并把 `run_evaluate.py` 里的
    `dataset_name` 改成同一个名字再跑评测。
 
-4. **运行评测**：
+4. **运行评测**：复用已上传的 `Deep Research Bench (RACE) ZH subset`，只评估固定的 5 条中文任务：
+   `1`（金融与商业）、`8`（科学与技术）、`21`（教育与就业）、`31`（历史）、`47`（旅行）。
+   按 example metadata 中的 benchmark 任务 ID 选取；如果缺少样本或不符合要求，会在启动评测前报错。
+   已有该数据集时，不需要重建或上传。
 
    ```bash
    python tests/deep_research_bench/run_evaluate.py

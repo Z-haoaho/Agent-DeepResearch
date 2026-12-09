@@ -1,22 +1,25 @@
-"""RACE 评测主入口：跑 deep_research 智能体 + 在 LangSmith 上评分。"""
+"""DeepResearch Bench (RACE) 评测主入口：跑 deep_research 智能体 + 在 LangSmith 上评分。"""
 
 import asyncio
 import uuid
+from pathlib import Path
 
 from dotenv import load_dotenv
 from langgraph.checkpoint.memory import MemorySaver
 from langsmith import Client
 
 from deep_research.agents.deep_researcher import deep_researcher_builder
-from deepresearch.tests.deep_research_bench.race.evaluators import race_evaluator
+from deep_research_bench.evaluators import eval_race_quality
 
-load_dotenv("../.env")
+# NOTE: 相对脚本文件解析仓库根目录的 .env（不依赖运行时的 CWD），
+# 并用 override=True 覆盖进程里已存在的旧 key，避免系统级过期变量干扰
+load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
 client = Client()
 
-# NOTE: 配置正确的数据集和评估器
-dataset_name = "Deep Research Bench"
+# NOTE: 配置正确的数据集和评估器（数据集由 prepare_dataset.py 构建）
+dataset_name = "Deep Research Bench (RACE) ZH subset"
 evaluators = [
-    race_evaluator,
+    eval_race_quality,
 ]
 # NOTE: 为实验配置正确的参数，这些参数将被记录在元数据（metadata）中
 max_structured_output_retries = 3
@@ -25,9 +28,9 @@ max_concurrent_research_units = 10
 search_api = "tavily"  # NOTE: 我们使用 Tavily 以保持一致
 max_researcher_iterations = 6
 max_react_tool_calls = 10
-summarization_model = "deepseek:deepseek-flash"  # "anthropic:claude-sonnet-4-20250514"
+summarization_model = "deepseek:deepseek-flash"
 summarization_model_max_tokens = 8192
-research_model = "deepseek:deepseek-v4-pro"
+research_model = "deepseek:deepseek-v4-pro"  # "anthropic:claude-sonnet-4-20250514"
 research_model_max_tokens = 10000
 compression_model = "deepseek:deepseek-flash"
 compression_model_max_tokens = 10000
@@ -74,7 +77,7 @@ async def main():
         target,
         data=dataset_name,
         evaluators=evaluators,
-        experiment_prefix="DR DeepSeek-V4-Pro, Tavily Search",
+        experiment_prefix="DRB DeepSeek-V4-Pro, Tavily Search",
         max_concurrency=10,
         metadata={
             "max_structured_output_retries": max_structured_output_retries,

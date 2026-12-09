@@ -17,7 +17,7 @@ Deep Research 是一个可配置的、完全开源的深度研究智能体，可
 ### 核心实现 (`src/deep_research/`)
 
 - `agents/` - 主要的 LangGraph 实现（入口点：`deep_researcher`）
-- `configs/configuration.py` - 配置管理与设置
+- `configs/` - 配置管理与设置
 - `schemas/` - 图状态定义与数据结构
 - `prompts/` - 系统提示词与提示词模板
 - `skills/` - 技能包
@@ -25,19 +25,13 @@ Deep Research 是一个可配置的、完全开源的深度研究智能体，可
 - `utils/` - 辅助函数
 - `files/` - 研究输出与示例文件
 
-### 测试 (`tests/`)
+### 自定义测试 (`tests/default`)
 
 - `run_evaluate.py` - 主评估脚本，配置为在深度研究基准（bench）上运行
 - `evaluators.py` - 专门的评估函数
 - `prompts.py` - 评估提示词与评估标准
 - `pairwise_evaluation.py` - 对比评估工具
 - `supervisor_parallel_evaluation.py` - 多线程评估
-
-### 示例 (`examples/`)
-
-- `arxiv.md` - ArXiv 研究示例
-- `pubmed.md` - PubMed 研究示例
-- `inference-market.md` - 推理市场分析示例
 
 ## 关键技术
 
@@ -50,7 +44,8 @@ Deep Research 是一个可配置的、完全开源的深度研究智能体，可
 ## 开发命令
 
 - `uvx langgraph dev` - 启动开发服务器，附带 LangGraph Studio
-- `python tests/run_evaluate.py` - 运行全面的评估
+- `python tests/deep_research_bench/run_evaluate.py` - 运行全面的评估(race)
+- `python tests/default/run_evaluate.py` - 运行全面的评估(自定义)
 - `ruff check` - 代码静态检查
 - `mypy` - 类型检查
 

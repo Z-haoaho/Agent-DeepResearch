@@ -13,6 +13,8 @@ import json
 import logging
 import re
 from typing import cast
+from pathlib import Path
+from dotenv import load_dotenv
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
@@ -28,6 +30,8 @@ from deep_research_bench.prompts_zh import (
 from deep_research_bench.schemas import DIMENSIONS, CriteriaData
 
 logger = logging.getLogger(__name__)
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
 
 # NOTE: 与官方 RACE 协议保持一致：评判模型用 GPT-6.1 Terra，清洗模型用 GPT-6 Luna
 eval_model = ChatOpenAI(model="gpt-6.1-terra")

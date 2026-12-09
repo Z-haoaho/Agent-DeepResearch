@@ -15,13 +15,12 @@ from deep_research_bench.evaluators import eval_race_quality
 
 # NOTE: 相对脚本文件解析仓库根目录的 .env（不依赖运行时的 CWD），
 # 并用 override=True 覆盖进程里已存在的旧 key，避免系统级过期变量干扰
-load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
 client = Client()
 
 # NOTE: 配置正确的数据集和评估器（数据集由 prepare_dataset.py 构建）
 dataset_name = "Deep Research Bench (RACE) ZH subset"
 # Benchmark 任务 ID，不是 LangSmith example 的 UUID。
-fixed_task_ids = (1, 8, 21, 31, 47)
+fixed_task_ids = (47,)
 evaluators = [
     eval_race_quality,
 ]
@@ -105,7 +104,7 @@ async def main():
         target,
         data=examples,
         evaluators=evaluators,
-        experiment_prefix="DRB DeepSeek-V4-Pro, Tavily Search (ZH 5 fixed)",
+        experiment_prefix="DRB DeepSeek-V4-Pro, Tavily Search (ZH 1 fixed)",
         max_concurrency=10,
         metadata={
             "benchmark_task_ids": list(fixed_task_ids),

@@ -29,9 +29,9 @@ from deep_research_bench.schemas import DIMENSIONS, CriteriaData
 
 logger = logging.getLogger(__name__)
 
-# NOTE: 与官方 RACE 协议保持一致：评判模型用 GPT-5.5，清洗模型用 GPT-5.6 Luna
-eval_model = ChatOpenAI(model="gpt-5.5")
-clean_model = ChatOpenAI(model="gpt-5.6-luna")
+# NOTE: 与官方 RACE 协议保持一致：评判模型用 GPT-6.1-Terra，清洗模型用 GPT-6 Luna
+eval_model = ChatOpenAI(model="gpt-6.1-terra")
+clean_model = ChatOpenAI(model="gpt-6-luna")
 
 # 清洗后文章的最短有效长度（低于该长度视为清洗失败，回退原文）
 MIN_CLEANED_LENGTH = 100

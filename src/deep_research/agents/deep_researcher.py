@@ -128,7 +128,11 @@ async def write_research_brief(
 
     # 配置模型以支持结构化的研究问题生成
     research_model = (
-        configurable_model.with_structured_output(ResearchQuestion)
+        configurable_model.with_structured_output(
+            ResearchQuestion,
+            strict=True,  # NOTE: 调用工具时的参数符合 schema
+            extra_body={"thinking": {"type": "disabled"}},  # NOTE: 关闭思考模式
+        )
         .with_retry(stop_after_attempt=configurable.max_structured_output_retries)
         .with_config(research_model_config)
     )

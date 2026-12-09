@@ -29,7 +29,7 @@ from deep_research_bench.schemas import DIMENSIONS, CriteriaData
 
 logger = logging.getLogger(__name__)
 
-# NOTE: 与官方 RACE 协议保持一致：评判模型用 GPT-6.1-Terra，清洗模型用 GPT-6 Luna
+# NOTE: 与官方 RACE 协议保持一致：评判模型用 GPT-6.1 Terra，清洗模型用 GPT-6 Luna
 eval_model = ChatOpenAI(model="gpt-6.1-terra")
 clean_model = ChatOpenAI(model="gpt-6-luna")
 

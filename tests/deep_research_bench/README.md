@@ -37,7 +37,7 @@ tests/deep_research_bench/
    ```
 
 2. **配置环境变量**：`.env` 中需要 `LANGSMITH_API_KEY`、`OPENAI_API_KEY`、`TAVILY_API_KEY`、
-   `DEEPSEEK_API_KEY` 等（评分模型 GPT-5.5 与清洗模型 GPT-5.6 Luna 走 OpenAI，与官方 RACE 协议一致）。
+   `DEEPSEEK_API_KEY` 等（评分模型 GPT-6.1 Terra 与清洗模型 GPT-6 Luna 走中转站 OpenAI，与官方 RACE 协议一致）。
    脚本会按自身文件位置定位仓库根目录的 `.env`（不依赖运行时目录），并覆盖进程里已存在的同名旧变量；
    如果报 `401 "Invalid token"`，说明 `LANGSMITH_API_KEY` 无效/过期，请到
    <https://smith.langchain.com/settings> 重新生成并更新 `.env`。
@@ -45,8 +45,7 @@ tests/deep_research_bench/
 3. **构建数据集**（一次性）：
 
    ```bash
-   cd tests
-   python deep_research_bench/prepare_dataset.py
+   python tests/deep_research_bench/prepare_dataset.py
    # 数据集名默认为 "Deep Research Bench (RACE)"；重建用 --force
    ```
 
@@ -59,7 +58,7 @@ tests/deep_research_bench/
 
    ```bash
    # 只跑中文，每个领域各一条（22 条，覆盖全部 22 个领域）
-   python deep_research_bench/prepare_dataset.py \
+   python tests/deep_research_bench/prepare_dataset.py \
        --dataset-name "Deep Research Bench (RACE) ZH subset" \
        --language zh --one-per-topic
    ```
@@ -70,8 +69,7 @@ tests/deep_research_bench/
 4. **运行评测**：
 
    ```bash
-   cd tests
-   python deep_research_bench/run_evaluate.py
+   python tests/deep_research_bench/run_evaluate.py
    ```
 
 ## 评估指标（每行返回 5 个分数，0-1，越大越好）
@@ -91,12 +89,12 @@ tests/deep_research_bench/
 
 ## 与官方 benchmark 的对应关系
 
-| 官方 benchmark                                | 本目录                                           |
-| --------------------------------------------- | ------------------------------------------------ |
-| `deepresearch_bench_race.py` 评分流程         | `run_evaluate.py` + `evaluators.py`              |
-| `prompt/score_prompt_en.py` / `score_prompt_zh.py`     | `prompts_en.py` / `prompts_zh.py`                |
-| `utils/score_calculator.py` 加权算法                   | `evaluators.py` 中的 `calculate_weighted_scores` |
-| `utils/clean_article.py` 文章清洗                      | `evaluators.py` 中的 `_clean_article`            |
+| 官方 benchmark                                         | 本目录                                                           |
+| ------------------------------------------------------ | ---------------------------------------------------------------- |
+| `deepresearch_bench_race.py` 评分流程                  | `run_evaluate.py` + `evaluators.py`                              |
+| `prompt/score_prompt_en.py` / `score_prompt_zh.py`     | `prompts_en.py` / `prompts_zh.py`                                |
+| `utils/score_calculator.py` 加权算法                   | `evaluators.py` 中的 `calculate_weighted_scores`                 |
+| `utils/clean_article.py` 文章清洗                      | `evaluators.py` 中的 `_clean_article`                            |
 | `data/criteria_data/criteria.jsonl`                    | 上传到数据集 `reference_outputs.criteria`（云端，pydantic 校验） |
 | 参考文章 `data/test_data/cleaned_data/reference.jsonl` | 数据集 `reference_outputs.answer`                                |
 

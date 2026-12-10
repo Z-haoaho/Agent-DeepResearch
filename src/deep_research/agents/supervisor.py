@@ -44,7 +44,7 @@ async def supervisor(
         config: 运行时配置，包含模型设置
 
     Returns:
-        Command，用于继续进入研究主管工具（supervisor_tools）节点以执行工具
+        Command，用于继续进入研究监督者工具（supervisor_tools）节点以执行工具
     """
 
     # Step 1: 为 supervisor 模型配置可用的工具
